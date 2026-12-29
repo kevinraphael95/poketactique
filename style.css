@@ -569,3 +569,24 @@ dialog button {
   .menu { grid-template-columns: 1fr; gap: 0.5em; }
   .move-main strong { font-size: 1.35em; }
 }
+
+/* Téléphone : les 4 attaques visibles d'un coup */
+/* avant de répondre, pas de phrase d'aide */
+.screen:has(#act:disabled) #sky { display: none; }
+@media (orientation: portrait) and (max-width: 620px) {
+  body { gap: 0.3rem; padding: 0.25rem 0; }
+  .top { gap: 0.3rem; padding: 0.3rem 0.5rem; }
+  .top button { padding: 0.25rem 0; font-size: 0.95rem; }
+  .field { height: 15.5em; }
+  .base.b { bottom: 8em; }
+  #img-b { bottom: 8.8em; }
+  .hud { padding: 0.2em 0.6em; }
+  .talk { min-height: 0; margin: 0.3em; padding: 0.25em 0.6em; gap: 0.3em; }
+  .talk button:disabled { display: none; }
+  .talk button { height: 2.4em; }
+  .battle-menu { padding: 0.1em 0.4em 0.4em; }
+  .menu { gap: 0.35em; }
+  .move.opt { min-height: 0; row-gap: 0.2em; padding-bottom: 0.2em; }
+  .move-number { margin-block: 0.15em; }
+  .move-main small, .move-effect { padding-block: 0.15em; }
+}
