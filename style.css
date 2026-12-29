@@ -9,14 +9,14 @@
   padding: 0;
 }
 :root {
-  --largeur: min(96vw, 920px, (100dvh - 6.5rem) * 1.6);
+  --largeur: min(96vw, 920px, (100dvh - 6.5rem) * 1.55);
 }
 body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.5rem;
   padding: 0.4rem 0;
   background: #0e1018;
@@ -293,7 +293,7 @@ footer {
   grid-template-columns: 1.8em minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.55em;
-  min-height: 4.4em;
+  min-height: 5.2em;
   padding: 0.3em 0.7em;
   overflow: hidden;
   text-align: left;
@@ -334,7 +334,7 @@ footer {
   color: #fff;
   background: #252b3b;
   border-radius: 50%;
-  font-size: 0.9em;
+  font-size: 1.05em;
   font-weight: 800;
 }
 .move-main {
@@ -343,12 +343,12 @@ footer {
   min-width: 0;
 }
 .move-main strong {
-  font-size: 1.2em;
+  font-size: 1.55em;
   line-height: 1.15;
 }
 .move-main small {
   color: #626879;
-  font-size: 0.82em;
+  font-size: 1.05em;
   font-weight: 700;
 }
 .move-side {
@@ -357,9 +357,12 @@ footer {
   align-items: flex-end;
   gap: 0.2em;
 }
+.move-side .type-badge {
+  font-size: 0.95em;
+}
 .move-effect {
   color: #52596b;
-  font-size: 0.72em;
+  font-size: 0.95em;
   font-weight: 800;
   white-space: nowrap;
 }
