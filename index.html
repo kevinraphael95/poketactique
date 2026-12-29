@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1018">
+  <title>PokéTactique — Le défi du K.O.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <strong class="brand">PokéTactique</strong>
+    <span class="stats">Victoires <b id="score">0</b> &nbsp; Série <b id="streak">0</b> &nbsp; Record <b id="best">0</b></span>
+    <span class="top-actions">
+      <button id="sound" type="button">Son : oui</button>
+      <button id="guide-btn" type="button">Guide</button>
+      <button id="help" type="button">Règles</button>
+    </span>
+  </header>
+
+  <main class="game">
+    <section class="screen" id="screen">
+      <div class="field" id="field">
+        <div class="battle-label">DÉFI DU K.O.</div>
+        <div class="base b"></div><div class="base a"></div>
+        <img class="sp enemy-sprite" id="img-b" alt="Pokémon adverse">
+        <img class="sp player-sprite" id="img-a" alt="Ton Pokémon">
+        <div class="fx"></div>
+        <section class="hud enemy-hud" id="hud-b" aria-label="Pokémon adverse"></section>
+        <section class="hud player-hud" id="hud-a" aria-label="Ton Pokémon"></section>
+      </div>
+
+      <div class="talk">
+        <div class="dialogue" aria-live="polite">
+          <div id="msg">Préparation du combat…</div>
+          <div id="sky">Trouve l’unique attaque capable de mettre K.O. la cible en un coup !</div>
+        </div>
+        <button id="act" type="button" disabled>Puzzle suivant</button>
+      </div>
+
+      <section class="battle-menu">
+        <div class="move-heading">
+          <strong>Quelle attaque met K.O. en un coup ?</strong>
+          <span id="turn-label">À TON TOUR</span>
+        </div>
+        <div class="menu" id="moves">
+          <button class="move opt" disabled>Chargement…</button>
+          <button class="move opt" disabled>Chargement…</button>
+          <button class="move opt" disabled>Chargement…</button>
+          <button class="move opt" disabled>Chargement…</button>
+        </div>
+      </section>
+      <section id="explanation" class="explanation" hidden aria-live="polite"></section>
+    </section>
+  </main>
+
+  <footer>Puzzle Pokémon non officiel inspiré de ton projet fourni. Calculs de dégâts simplifiés. Pokémon et sprites © Nintendo / Game Freak.</footer>
+
+  <dialog id="rules">
+    <h2>Comment jouer ?</h2>
+    <p>Chaque puzzle présente un Pokémon et quatre attaques. Une seule attaque inflige assez de dégâts pour le mettre K.O. en un coup. Trouve-la !</p>
+    <ul>
+      <li>Les types déterminent les faiblesses et résistances.</li>
+      <li>Une attaque du même type que ton Pokémon bénéficie du STAB.</li>
+      <li>La puissance, l'Attaque ou l'Attaque Spéciale et les Défenses influencent les dégâts.</li>
+      <li>Après ta réponse, le jeu explique les dégâts des quatre attaques et révèle la solution si tu t’es trompé.</li>
+    </ul>
+    <p class="note">Les dégâts sont fixes pour que chaque puzzle ait une solution unique. Les coups critiques, talents, objets et altérations de statut ne sont pas simulés.</p>
+    <form method="dialog"><button>Fermer</button></form>
+  </dialog>
+
+  <dialog id="guide">
+    <form method="dialog" class="guide-head"><h2>Guide express</h2><button>Fermer</button></form>
+    <div class="guide-content">
+      <section class="guide-card"><h2>1. Les types</h2><p>Une attaque super efficace inflige ×2 ou ×4 dégâts. Une attaque peu efficace inflige ×0,5 ou ×0,25. Une immunité annule les dégâts.</p></section>
+      <section class="guide-card"><h2>2. Le STAB</h2><p>Quand le type de l'attaque correspond à l'un des types du Pokémon qui l'utilise, ses dégâts sont multipliés par 1,5.</p></section>
+      <section class="guide-card"><h2>3. Les dégâts</h2><p>La puissance de l'attaque, la statistique offensive et la Défense adverse sont prises en compte. Les attaques physiques utilisent Attaque/Défense ; les attaques spéciales utilisent Attaque Spéciale/Défense Spéciale.</p></section>
+      <section class="guide-card"><h2>4. Trouver le K.O.</h2><p>Compare les dégâts affichés avec les PV restants de la cible. Une seule attaque atteint ou dépasse ce nombre.</p></section>
+      <section class="guide-card"><h2>Ton objectif</h2><p>Une seule des quatre attaques peut retirer tous les PV de la cible. Après ton choix, le jeu détaille les dégâts calculés de chaque attaque.</p></section>
+    </div>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
