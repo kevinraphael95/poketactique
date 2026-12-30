@@ -192,7 +192,7 @@ function renderMoves(){
     if(state.answered) cls=i===state.puzzle.answer?" correct":" incorrect";
     return `<button class="move opt${cls}" data-move="${i}" style="--t:${TYPE_COLORS[m.type]||"#777"}" ${state.answered?"disabled":""}>
       <span class="move-number">${i+1}</span><span class="move-main"><strong>${escapeHtml(m.name)}</strong><small>${m.cls==="physical"?"Physique":"Spéciale"} · Puiss. ${m.power}</small></span>
-      <span class="move-side">${typeBadge(m.type)}<small class="move-effect">${r.min}–${r.value} dégâts</small></span></button>`;
+      <span class="move-side">${typeBadge(m.type)}<small class="move-effect">${state.answered?r.min+"–"+r.value+" dégâts":"? dégâts"}</small></span></button>`;
   }).join("");
   root.querySelectorAll("[data-move]").forEach(btn=>btn.addEventListener("click",()=>answer(Number(btn.dataset.move))));
 }
