@@ -19,7 +19,14 @@ const ALIAS={"ogerpon-wellspring":"ogerpon-wellspring-mask","ogerpon-hearthflame
 
 // Règles : talents et attaques que le calcul simplifié ne sait pas gérer (on les écarte)
 const SKIP_ABILITIES=new Set("levitate flash-fire water-absorb volt-absorb storm-drain lightning-rod motor-drive sap-sipper dry-skin earth-eater well-baked-body wonder-guard thick-fat heatproof water-bubble purifying-salt filter solid-rock prism-armor multiscale shadow-shield fur-coat ice-scales fluffy punk-rock soundproof bulletproof disguise ice-face sturdy huge-power pure-power adaptability technician sheer-force tough-claws iron-fist strong-jaw mega-launcher sharpness reckless tinted-lens aerilate pixilate refrigerate galvanize normalize protean libero transistor dragons-maw steelworker rocky-payload scrappy minds-eye unaware supreme-overlord sword-of-ruin beads-of-ruin tablets-of-ruin vessel-of-ruin orichalcum-pulse hadron-engine protosynthesis quark-drive tera-shell".split(" "));
-const SKIP_MOVES=new Set("body-press psyshock psystrike secret-sword foul-play freeze-dry flying-press knock-off acrobatics facade hex weather-ball tera-blast tera-starstorm photon-geyser shell-side-arm stored-power power-trip last-respects rage-fist eruption water-spout dragon-energy venoshock ivy-cudgel revelation-dance raging-bull aura-wheel expanding-force rising-voltage collision-course electro-drift brine fickle-beam hard-press".split(" "));
+const SKIP_MOVES=new Set([
+  // calcul spécial, non géré
+  "body-press psyshock psystrike secret-sword foul-play freeze-dry flying-press knock-off acrobatics facade hex weather-ball tera-blast tera-starstorm photon-geyser shell-side-arm stored-power power-trip last-respects rage-fist eruption water-spout dragon-energy venoshock ivy-cudgel revelation-dance raging-bull aura-wheel expanding-force rising-voltage collision-course electro-drift brine fickle-beam hard-press",
+  // attaques retardées ou en deux tours
+  "future-sight doom-desire solar-beam solar-blade meteor-beam electro-shot sky-attack skull-bash razor-wind fly dig dive bounce phantom-force shadow-force freeze-shock ice-burn",
+  // attaques qui peuvent échouer selon la situation
+  "sucker-punch thunderclap upper-hand focus-punch dream-eater last-resort belch synchronoise steel-roller poltergeist first-impression fake-out"
+].join(" ").split(" "));
 
 const slug=t=>t.toLowerCase().replace(/[’'.:%(),]/g,"").trim().replace(/\s+/g,"-");
 const fr=d=>d.names.find(n=>n.language.name==="fr")?.name;
