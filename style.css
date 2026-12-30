@@ -300,10 +300,10 @@ footer {
 }
 .move.opt {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: auto 1fr;
   align-items: center;
-  column-gap: 0.55em;
+  column-gap: 0.3em;
   row-gap: 0.3em;
   padding: 0 0 0.3em;
   overflow: hidden;
@@ -348,21 +348,24 @@ footer {
   background: #f8f8e8;
   border-radius: 50%;
   font-weight: 800;
+  justify-self: start;
 }
 .move-main strong {
-  grid-area: 1 / 2;
+  grid-area: 1 / 1 / 2 / 3;
   z-index: 1;
   color: #fff;
-  font-size: 1.45em;
+  font-size: 1.35em;
   line-height: 1.2;
   text-shadow: 0.08em 0.08em #0008;
+  margin-left: 2.1em;
 }
 .move-side .type-badge {
-  grid-area: 1 / 3;
+  grid-area: 1 / 2;
   z-index: 1;
   margin-right: 0.6em;
   background: #0003;
   font-size: 0.95em;
+  justify-self: end;
 }
 /* les deux cases grises */
 .move-main small,
@@ -374,11 +377,15 @@ footer {
   color: #222630;
   background: #e8e8dc;
   border-radius: 0.5em;
-  font-size: 1.1em;
+  justify-content: flex-start;
+  min-height: 2.4em;
+  font-size: 1.2em;
   font-weight: 800;
+  grid-area: 2 / 2;
+  white-space: normal;
 }
 .move-main small {
-  grid-area: 2 / 1 / 3 / 3;
+  grid-area: 2 / 1;
   margin-left: 0.3em;
 }
 .move-effect {
@@ -565,8 +572,8 @@ dialog button {
   .menu { grid-template-columns: 1fr; gap: 0.35em; }
   .move.opt { min-height: 0; row-gap: 0.2em; padding-bottom: 0.2em; }
   .move-number { margin-block: 0.15em; }
-  .move-main strong { font-size: 1.35em; }
-  .move-main small, .move-effect { padding-block: 0.15em; }
+  .move-main strong { font-size: 1.25em; }
+  .move-main small, .move-effect { padding-block: 0.15em; min-height: 0; }
 }
 
 /* ===== 12. Accessibilité ===== */
