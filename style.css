@@ -15,7 +15,7 @@
   padding: 0;
 }
 :root {
-  --largeur: min(96vw, 920px, (100dvh - 6.5rem) * 1.55);
+  --largeur: min(98vw, (100dvh - 6rem) * 1.65);
 }
 body {
   min-height: 100dvh;
@@ -50,7 +50,7 @@ button:focus-visible {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.8rem;
+  padding: 0.5rem 1rem;
   color: #fff;
   background: #1a2030;
   border: 1px solid #39445f;
@@ -68,10 +68,10 @@ button:focus-visible {
 }
 .top-actions {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.4rem;
 }
 .top button {
-  padding: 0.2rem 0.75rem;
+  padding: 0.15rem 0.8rem;
   color: #222630;
   background: #f8f8e8;
   border: 0;
@@ -80,7 +80,7 @@ button:focus-visible {
 footer {
   max-width: var(--largeur);
   color: #7d8398;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   text-align: center;
 }
 
@@ -91,7 +91,7 @@ footer {
 }
 .screen {
   position: relative;
-  font-size: 1.6cqw;
+  font-size: 1.5cqw;
   background: #283048;
   border: 0.3em solid #000;
   border-radius: 0.8em;
@@ -99,7 +99,7 @@ footer {
 }
 .field {
   position: relative;
-  height: 22em;
+  height: 23.5em;
   overflow: hidden;
   background: var(--fond) center 62% / cover;
   image-rendering: pixelated;
@@ -132,14 +132,14 @@ footer {
 .base.a {
   left: 3%;
   bottom: -2.2em;
-  width: 29em;
-  height: 6.5em;
+  width: 30em;
+  height: 7em;
 }
 .base.b {
   right: 7%;
-  bottom: 8.6em;
+  bottom: 9.3em;
   width: 20em;
-  height: 4.5em;
+  height: 4.6em;
 }
 .sp {
   position: absolute;
@@ -156,7 +156,7 @@ footer {
 }
 #img-b {
   left: 75%;
-  bottom: 10em;
+  bottom: 11.2em;
   height: 10.5em;
 }
 
@@ -165,20 +165,20 @@ footer {
   position: absolute;
   z-index: 4;
   width: 23em;
-  padding: 0.4em 0.85em 0.3em;
+  padding: 0.35em 1em 0.55em;
   background: #f8f8e8;
   border: 0.22em solid #40484c;
   box-shadow: 0.35em 0.35em #0005;
 }
 #hud-a {
-  left: 1.2em;
-  top: 1.2em;
-  border-radius: 1.5em 0.3em;
+  left: 2.5em;
+  top: 0.8em;
+  border-radius: 1.8em 0.3em;
 }
 #hud-b {
-  right: 1.2em;
-  bottom: 1em;
-  border-radius: 0.3em 1.5em;
+  right: 2.5em;
+  bottom: 1.6em;
+  border-radius: 0.3em 1.8em;
 }
 .hud-top {
   display: flex;
@@ -250,11 +250,11 @@ footer {
   align-items: center;
   gap: 1em;
   min-height: 4.4em;
-  margin: 0.4em;
-  padding: 0.3em 1em;
+  margin: 0.3em;
+  padding: 0.3em 1.2em;
   color: #fff;
   background: #31566b;
-  border: 0.25em solid #e8e8e0;
+  border: 0.3em solid #e8e8e0;
   box-shadow: 0 0 0 0.2em #c05848;
   border-radius: 0.6em;
   text-shadow: 0.08em 0.08em #0008;
@@ -265,11 +265,12 @@ footer {
   line-height: 1.25;
 }
 #msg {
-  font-size: 1.3em;
+  font-size: 1.6em;
   font-weight: 800;
+  line-height: 1.2;
 }
 #sky {
-  font-size: 0.95em;
+  font-size: 1.15em;
 }
 /* avant de répondre, pas de phrase d'aide */
 .screen:has(#act:disabled) #sky {
@@ -277,8 +278,8 @@ footer {
 }
 .talk button {
   flex: none;
-  width: 11em;
-  height: 2.5em;
+  width: 13em;
+  height: 2.6em;
   font-weight: 800;
   background: #3878c8;
   border: 0.2em solid #fff;
@@ -287,7 +288,7 @@ footer {
 
 /* ===== 6. Choix (attaques) ===== */
 .battle-menu {
-  padding: 0.2em 0.5em 0.5em;
+  padding: 0.1em 0.4em 0.4em;
 }
 .move-heading {
   display: none;
@@ -483,6 +484,7 @@ dialog button {
   color: #e9edf8;
   background: #1a2030;
   border: 1px solid #39445f;
+  max-height: 90vh;
 }
 .guide-head {
   position: sticky;
@@ -505,10 +507,11 @@ dialog button {
 }
 .guide-card {
   padding: 0.75rem;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   background: #242d42;
   border: 1px solid #3b4968;
   border-radius: 0.6rem;
+  line-height: 1.4;
 }
 
 /* ===== 9. Animations ===== */
@@ -535,7 +538,7 @@ dialog button {
   /* En-tête et pied */
   .top { gap: 0.3rem; padding: 0.3rem 0.5rem; }
   .top-actions { width: 100%; gap: 0.4rem; }
-  .top button { flex: 1; padding: 0.25rem 0; font-size: 0.95rem; }
+  .top button { flex: 1; padding: 0.35rem 0; font-size: 0.95rem; }
 
   /* Terrain */
   .screen { font-size: 3.55cqw; }
@@ -554,7 +557,7 @@ dialog button {
   /* Message */
   .talk { min-height: 0; margin: 0.3em; padding: 0.25em 0.6em; gap: 0.3em; }
   .dialogue { flex: none; width: 100%; }
-  .talk button { width: 100%; height: 2.4em; font-size: 1.1em; border-radius: 0.8em; }
+  .talk button { width: 100%; height: 2.8em; font-size: 1.1em; border-radius: 0.8em; }
   .talk button:disabled { display: none; }
 
   /* Choix : l'un sous l'autre, les 4 visibles d'un coup */
