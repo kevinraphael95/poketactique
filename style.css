@@ -8,6 +8,10 @@
 
 
 /* ===== 1. Base ===== */
+html {
+  background: #0e1018;
+  scrollbar-color: #39445f #0e1018;
+}
 * {
   box-sizing: border-box;
   margin: 0;
@@ -442,79 +446,108 @@ footer {
 /* ===== 8. Fenêtres (règles et guide) ===== */
 dialog {
   margin: auto;
-  width: min(34rem, 94vw);
-  max-height: 88vh;
-  overflow: auto;
-  padding: 1.3rem;
-  color: #222630;
-  border: 4px solid #31566b;
+  width: min(52rem, 94vw);
+  max-height: 90vh;
+  padding: 0 0 0.7rem;
+  overflow: hidden;
+  color: #e9edf8;
+  background: #1a2030;
+  border: 1px solid #39445f;
   border-radius: 0.8rem;
   line-height: 1.5;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
 }
 dialog::backdrop {
   background: #000a;
 }
-dialog h2 {
-  margin-bottom: 0.55rem;
-  color: #203b55;
-}
-dialog p,
-dialog li {
-  margin: 0.45rem 0;
-}
-dialog ul {
-  padding-left: 1.3rem;
-}
-dialog form:not(.guide-head) {
-  margin-top: 0.8rem;
-}
-dialog button {
-  padding: 0.4rem 1rem;
-  color: #fff;
-  background: #315f9c;
-  border: 0;
-  border-radius: 2em;
-  font-weight: 800;
-}
-.note {
-  padding: 0.55rem 0.7rem;
-  background: #f5f0df;
-  border-left: 3px solid #d5a83b;
-}
-#guide {
-  width: min(52rem, 94vw);
-  padding: 0;
-  color: #e9edf8;
-  background: #1a2030;
-  border: 1px solid #39445f;
-  max-height: 90vh;
+#rules {
+  width: min(34rem, 94vw);
 }
 .guide-head {
-  position: sticky;
-  top: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   padding: 0.65rem 1rem;
-  background: #1a2030;
 }
-#guide h2 {
+.guide-head h2 {
   color: #ffdb70;
   font-size: 1.05rem;
 }
+.guide-head button {
+  padding: 0.15rem 0.8rem;
+  color: #222630;
+  background: #f8f8e8;
+  border: 0;
+  border-radius: 2em;
+}
+/* seul le contenu défile : la barre reste à l'intérieur, les coins restent ronds */
 .guide-content {
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 0.4rem;
+  padding: 0 0.4rem 0 0.3rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
-  padding: 0 0.7rem 0.7rem;
+  scrollbar-width: thin;
+  scrollbar-color: #4a5878 transparent;
+}
+#rules .guide-content {
+  grid-template-columns: 1fr;
 }
 .guide-card {
   padding: 0.75rem;
   font-size: 0.85rem;
+  line-height: 1.4;
   background: #242d42;
   border: 1px solid #3b4968;
   border-radius: 0.6rem;
-  line-height: 1.4;
+}
+.guide-card h2 {
+  margin-bottom: 0.35rem;
+  color: #ffdb70;
+  font-size: 0.98rem;
+}
+.guide-card p {
+  margin: 0.35rem 0;
+}
+.guide-card ul,
+.guide-card ol {
+  margin: 0.35rem 0;
+  padding-left: 1.15rem;
+}
+.guide-card li {
+  margin: 0.18rem 0;
+}
+.guide-card .up {
+  color: #75e6a1;
+}
+.guide-card .down {
+  color: #ff9292;
+}
+.guide-card .tip {
+  margin-top: 0.5rem;
+  padding-left: 0.55rem;
+  color: #c3cee4;
+  border-left: 2px solid #e6b94f;
+}
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin: 0.45rem 0;
+}
+.stage-grid span {
+  padding: 0.25rem;
+  background: #303c56;
+  border-radius: 0.3rem;
+  text-align: center;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ===== 9. Animations ===== */
