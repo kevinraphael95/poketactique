@@ -58,16 +58,17 @@
   <footer>Projet de fan non officiel. Données : <a href="https://pokeapi.co">PokéAPI</a> et <a href="https://www.smogon.com">Smogon</a> (via pkmn). Sprites © Nintendo / Game Freak.</footer>
 
   <dialog id="rules">
-    <h2>Comment jouer ?</h2>
-    <p>Chaque puzzle présente un Pokémon et quatre attaques. Une seule attaque inflige assez de dégâts pour le mettre K.O. en un coup. Trouve-la !</p>
-    <ul>
+    <form method="dialog" class="guide-head"><h2>Règles</h2><button>Fermer</button></form>
+    <div class="guide-content">
+      <section class="guide-card"><h2>Comment jouer ?</h2><p>Chaque puzzle présente un Pokémon et quatre attaques. Une seule attaque inflige assez de dégâts pour le mettre K.O. en un coup. Trouve-la !</p></section>
+      <section class="guide-card"><h2>Ce qui compte</h2><ul>
       <li>Les types déterminent les faiblesses et résistances.</li>
       <li>Une attaque du même type que ton Pokémon bénéficie du STAB.</li>
       <li>La puissance, l'Attaque ou l'Attaque Spéciale et les Défenses influencent les dégâts.</li>
       <li>Après ta réponse, le jeu explique les dégâts des quatre attaques et révèle la solution si tu t’es trompé.</li>
-    </ul>
-    <p class="note">La cible est déjà entamée : la bonne attaque la met K.O. même au jet minimal, les autres échouent même au jet maximal. Talents, objets, météo et coups critiques ne sont pas simulés.</p>
-    <form method="dialog"><button>Fermer</button></form>
+    </ul></section>
+      <section class="guide-card"><h2>À savoir</h2><p>La cible est déjà entamée : la bonne attaque la met K.O. même au jet minimal, les autres échouent même au jet maximal. Talents, objets, météo et coups critiques ne sont pas simulés.</p></section>
+    </div>
   </dialog>
 
   <dialog id="guide">
